@@ -1,2 +1,2 @@
 export const sentence =
-  "Good morning, sunshine - the coffee is already judging you, and so am I, lovingly.";
+  "You lost a fight with your pillow; I'd still save you first in a fire.";

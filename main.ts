@@ -2,15 +2,17 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { sentence } from "./sentence.ts";
 
+const note = sentence;
+
 const outputPath = resolve(process.env.MAKEFUN_OUTPUT ?? "/output/entry.txt");
 
-if (sentence.length < 1 || sentence.length > 199 || sentence !== sentence.trimEnd()) {
+if (note.length < 1 || note.length > 199 || note !== note.trimEnd()) {
   throw new Error(
-    `Sentence must be 1-199 chars with no trailing whitespace, got ${sentence.length}: ${JSON.stringify(sentence)}`
+    `Note must be 1-199 chars with no trailing whitespace, got ${note.length}: ${JSON.stringify(note)}`
   );
 }
 
 mkdirSync(dirname(outputPath), { recursive: true });
-writeFileSync(outputPath, sentence + "\n", "utf8");
+writeFileSync(outputPath, note + "\n", "utf8");
 
-console.log(`Wrote ${sentence.length} chars to ${outputPath}`);
+console.log(`Wrote ${note.length} chars to ${outputPath}`);
